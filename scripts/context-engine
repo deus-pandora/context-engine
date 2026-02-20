@@ -1,0 +1,14 @@
+#!/bin/bash
+# Context Engine CLI Wrapper
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ENGINE="$SCRIPT_DIR/context-engine.js"
+
+# Check if node is available
+if ! command -v node &> /dev/null; then
+  echo "Error: Node.js is required but not installed"
+  exit 1
+fi
+
+# Run the command
+node "$ENGINE" "$@"
